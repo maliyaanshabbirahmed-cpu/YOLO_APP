@@ -65,7 +65,7 @@ div[data-testid="stMetric"] { background: #141920; border: 1px solid #2b313a;
 def get_token() -> str | None:
     token = None
     try:
-        token = st.secrets.get("HF_TOKEN")
+        token = st.secrets.get("HF_TOKEN","")
     except Exception:
         token = None
     return token or os.getenv("HF_TOKEN") or None
